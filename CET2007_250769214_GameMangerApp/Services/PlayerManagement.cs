@@ -36,6 +36,9 @@ namespace CET2007_250769214_GameMangerApp.Services
 
             // Copy the supplied records into a private managed collection.
             players = initialPlayers.ToList();
+
+            // Validate the initial player records.
+            ValidatePlayers(players);
         }
 
         // Returns a read-only list of players to prevent external modification.
@@ -104,6 +107,21 @@ namespace CET2007_250769214_GameMangerApp.Services
    
             player.RecordGameplay(hours, score);
             logger.Info($"Gameplay recorded: {player.Username}, " + $"Hours: {hours}, Score: {score}");
+        }
+
+        /// <summary>
+        /// Validates the player records for null entries, duplicate IDs, and duplicate usernames.
+        /// </summary>
+        private static void ValidatePlayers(List<Player> records)
+        {
+            if (records.Any(p => p == null))
+                throw new InvalidDataException("Player collection contains a null record.");
+
+            if (records.GroupBy(p => p.Id).Any(g => g.Count() > 1))
+                throw new InvalidDataException("Duplicate player IDs.");
+
+            if (records.GroupBy(p => p.Username, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
+                throw new InvalidDataException("Duplicate usernames.");
         }
     }
 }
