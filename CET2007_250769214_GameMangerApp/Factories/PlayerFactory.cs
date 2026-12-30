@@ -27,7 +27,11 @@ namespace CET2007_250769214_GameMangerApp.Factories
             return type.Trim().ToLowerInvariant() switch
             {
                 "standard" => new StandardPlayer(Guid.NewGuid(), username), 
+
                 "premium" => new PremiumPlayer(Guid.NewGuid(), username),
+
+                // If the player type is not recognized, throw an exception.
+                _ => throw new ArgumentException("Invalid player type. Valid types are \"Standard\" or \"Premium\".")
             };
         }
     }
