@@ -1,10 +1,72 @@
-﻿using System;
+﻿using CET2007_250769214_GameMangerApp.Factories;
+using CET2007_250769214_GameMangerApp.Interfaces;
+using CET2007_250769214_GameMangerApp.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CET2007_250769214_GameMangerApp.Services
 {
-    internal class PlayerManagement
+    /// <summary>
+    /// Defines operations for managing player.
+    /// </summary>
+    public class PlayerManagement
     {
+        // prevents instantiation of the class from outside
+        private readonly List<Player> players;
+        private readonly PlayerFactory factory;
+        private readonly ILogger logger;
+
+        /// <summary>
+        ///  Initialize management of player with existing data and dependencies.
+        /// </summary>
+        /// <param name="initialPlayers"></param>
+        /// <param name="factory"></param>
+        /// <param name="logger"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        public PlayerManagement(IEnumerable<Player> initialPlayers,PlayerFactory factory, ILogger logger)
+        {
+            ArgumentNullException.ThrowIfNull(initialPlayers);
+
+            this.factory = factory ??
+                throw new ArgumentNullException(nameof(factory));
+
+            this.logger = logger ??
+                throw new ArgumentNullException(nameof(logger));
+
+            // Copy the supplied records into a private managed collection.
+            players = initialPlayers.ToList();
+        }
+
+        // Returns a read-only list of players to prevent external modification.
+        public IReadOnlyList<Player> GetAll() => players.AsReadOnly();
+
+        /// <summary>
+        /// Creates a new player and adds it to the collection.
+        /// </summary>
+        /// <param name="type">The type of the player to create.</param>
+        /// <param name="username">The username of the player to create.</param>
+        /// <returns>The created player.</returns>
+        /// <exception cref="InvalidOperationException">Thrown when a player with the specified username already exists.</exception>
+        /// <exception cref="ArgumentException">Thrown when the username is invalid.</exception>
+        public Player AddPlayer(string type, string username)
+        {
+            // Check if the username is null, empty, or whitespace.
+            if (string.IsNullOrWhiteSpace(username))
+                throw new ArgumentException("Username is required.", nameof(username));
+
+            // Check if a player with the same username already exists (case-insensitive).
+            if (players.Any(p => string.Equals(p.Username, username?.Trim(), StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidOperationException("Username already exists.");
+
+            // Factory method to create a new player and add it to the collection.
+            Player player = factory.Create(type, username);
+            players.Add(player);
+
+            // Log the registration of the new player.
+            logger.Info($"Registered {player.Username}, ID: {player.Id}");
+
+            return player;
+        }
     }
 }
