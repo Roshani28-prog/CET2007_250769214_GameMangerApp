@@ -68,5 +68,25 @@ namespace CET2007_250769214_GameMangerApp.Services
 
             return player;
         }
+
+        /// <summary>
+        /// Updates the username of an existing player.
+        /// </summary>
+        public void UpdateUsername(Guid id, string username)
+        {
+            if (string.IsNullOrWhiteSpace(username))
+                throw new ArgumentException("Username is required.", nameof(username));
+
+            Player? player = players.FirstOrDefault(p => p.Id == id);
+
+            if (player == null)
+                throw new KeyNotFoundException("Player not found.");
+
+            if (players.Any(p => p.Id != id && string.Equals(p.Username, username?.Trim(),StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidOperationException("Username already exists.");
+            
+            player.UpdateUsername(username);
+            logger.Info($"Username updated: {id}");
+        }
     }
 }
