@@ -88,5 +88,22 @@ namespace CET2007_250769214_GameMangerApp.Services
             player.UpdateUsername(username);
             logger.Info($"Username updated: {id}");
         }
+
+        /// <summary>
+        /// Records gameplay information for a specific player.
+        /// </summary>
+        /// <param name="id">The ID of the player.</param>
+        /// <param name="hours">The number of hours played.</param>
+        /// <param name="score">The score achieved.</param>
+        public void RecordGameplayInfo(Guid id, double hours, int score)
+        {
+            Player? player = players.FirstOrDefault(p => p.Id == id);
+
+            if (player == null)
+                throw new KeyNotFoundException("Player not found.");
+   
+            player.RecordGameplay(hours, score);
+            logger.Info($"Gameplay recorded: {player.Username}, " + $"Hours: {hours}, Score: {score}");
+        }
     }
 }
