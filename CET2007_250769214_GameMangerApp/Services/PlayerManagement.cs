@@ -8,8 +8,9 @@ using System.Text;
 namespace CET2007_250769214_GameMangerApp.Services
 {
     /// <summary>
-    /// Defines operations for managing player.
+    /// Defines a service for managing player records, including adding, updating, and validating players.
     /// </summary>
+
     public class PlayerManagement
     {
         // prevents instantiation of the class from outside
@@ -20,10 +21,10 @@ namespace CET2007_250769214_GameMangerApp.Services
         /// <summary>
         ///  Initialize management of player with existing data and dependencies.
         /// </summary>
-        /// <param name="initialPlayers"></param>
-        /// <param name="factory"></param>
-        /// <param name="logger"></param>
-        /// <exception cref="ArgumentNullException"></exception>
+        /// <param name="initialPlayers"> The initial collection of players to manage.</param>
+        /// <param name="factory">Create new player instances.</param>
+        /// <param name="logger">Log player management activities.</param>
+        
         public PlayerManagement(IEnumerable<Player> initialPlayers,PlayerFactory factory, ILogger logger)
         {
             ArgumentNullException.ThrowIfNull(initialPlayers);
@@ -112,6 +113,7 @@ namespace CET2007_250769214_GameMangerApp.Services
         /// <summary>
         /// Validates the player records for null entries, duplicate IDs, and duplicate usernames.
         /// </summary>
+        /// <param name="records">The list of player records to validate.</param>
         private static void ValidatePlayers(List<Player> records)
         {
             if (records.Any(p => p == null))
@@ -122,6 +124,27 @@ namespace CET2007_250769214_GameMangerApp.Services
 
             if (records.GroupBy(p => p.Username, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
                 throw new InvalidDataException("Duplicate usernames.");
+        }
+
+
+        /// <summary>
+        /// Replace current player collection with a new set of players after validation.
+        /// </summary>
+        /// <param name="loadedPlayers">The new set of players to replace the current collection.</param>
+        public void ReplaceAll(IEnumerable<Player> loadedPlayers)
+        {
+            ArgumentNullException.ThrowIfNull(loadedPlayers);
+
+            // Create a copy of the loaded players to avoid modifying the original collection.
+            List<Player> replacement = loadedPlayers.ToList();
+
+            ValidatePlayers(replacement);
+
+            // Clear the current collection and add the validated replacement players.
+            players.Clear();
+            players.AddRange(replacement);
+
+            logger.Info($"Player collection reloaded: {players.Count} records.");
         }
     }
 }
