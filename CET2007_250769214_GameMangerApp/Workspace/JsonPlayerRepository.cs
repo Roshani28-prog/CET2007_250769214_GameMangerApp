@@ -8,17 +8,32 @@ using System.Text.Json;
 
 namespace CET2007_250769214_GameMangerApp.Workspace
 {
+    /// <summary>
+    /// Provides JSON based storage for player data.
+    /// </summary>
     public class JsonPlayerRepository : IPlayerRepository
     {
         private readonly string filePath;
         private readonly PlayerFactory factory;
 
+        /// <summary>
+        /// Configures JSON serialization and deserialization behavior.
+        /// </summary>
         private readonly JsonSerializerOptions options = new()
         {
             WriteIndented = true,
             PropertyNameCaseInsensitive = true
         };
 
+        /// <summary>
+        /// Represents serializeable form of player data.
+        /// </summary>
+        /// <param name="Id">The unique identifier of the player.</param>
+        /// <param name="Type">The type of the player.</param>
+        /// <param name="Username">The player's username.</param>
+        /// <param name="HoursPlayed">The total number of hours the player has played.</param>
+        /// <param name="HighScore">The player's highest recorded score.</param>
+        /// <param name="CreatedAtUtc">The UTC date and time when the player record was created.</param>
         private sealed record PlayerDto(
             Guid Id,
             string Type,
@@ -28,6 +43,11 @@ namespace CET2007_250769214_GameMangerApp.Workspace
             DateTime CreatedAtUtc
         );
 
+        /// <summary>
+        /// Initializes a new instance of the JsonPlayerRepository class.
+        /// </summary>
+        /// <param name="filePath">The path of the JSON file used to store player data.</param>
+        /// <param name="factory">The factory used to create player instances.</param>
         public JsonPlayerRepository(string filePath, PlayerFactory factory)
         {
             if (string.IsNullOrWhiteSpace(filePath))
@@ -38,6 +58,10 @@ namespace CET2007_250769214_GameMangerApp.Workspace
                 throw new ArgumentNullException(nameof(factory));
         }
 
+        /// <summary>
+        /// Loads the saved player records from the JSON file.
+        /// </summary>
+        /// <returns>The loaded players, or an empty read-only list when no player file exists.</returns>
         public async Task<IReadOnlyList<Player>> LoadAsync()
         {
             if (!File.Exists(filePath))
@@ -75,6 +99,13 @@ namespace CET2007_250769214_GameMangerApp.Workspace
             }
         }
 
+        /// <summary>
+        /// Saves the specified players to the configured JSON file.
+        /// </summary>
+        /// <remarks>The save uses a temporary file and replaces the existing destination file only after
+        /// serialization completes.</remarks>
+        /// <param name="players">The players to serialize and save.</param>
+        /// <returns>A task that represents the asynchronous save operation.</returns>
         public async Task SaveAsync(IEnumerable<Player> players)
         {
             ArgumentNullException.ThrowIfNull(players);
