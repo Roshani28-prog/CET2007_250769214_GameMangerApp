@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="CET2007_250769214_GameMangerApp/CET2007_250769214_GameMangerApp.csproj" />
+  <Project Path="GameManagerAppTests/GameManagerAppTests.csproj" Id="d7a2dca9-ce82-4ca6-9ebb-0cbb4650f691" />
 </Solution>

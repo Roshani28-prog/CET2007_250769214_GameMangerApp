@@ -1,10 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace CET2007_250769214_GameMangerApp.Data
-{
-    class players
-    {
-    }
-}
+[
+  {
+    "Id": "550e8400-e29b-41d4-a716-446655440001",
+    "Type": "Standard",
+    "Username": "john_doe",
+    "HoursPlayed": 42.5,
+    "HighScore": 15000,
+    "CreatedAtUtc": "2026-12-15T10:30:00Z"
+  },
+  {
+    "Id": "550e8400-e29b-41d4-a716-446655440002",
+    "Type": "Premium",
+    "Username": "jane_smith",
+    "HoursPlayed": 87.25,
+    "HighScore": 35000,
+    "CreatedAtUtc": "2026-11-20T14:15:00Z"
+  },
+  {
+    "Id": "550e8400-e29b-41d4-a716-446655440003",
+    "Type": "Standard",
+    "Username": "alex_gaming",
+    "HoursPlayed": 125.75,
+    "HighScore": 28500,
+    "CreatedAtUtc": "2026-10-05T08:45:00Z"
+  }
+]

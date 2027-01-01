@@ -87,5 +87,19 @@ namespace GameManagerAppTests
             Assert.AreEqual(player.Id, result?.Id);
         }
 
+        /// <summary>
+        /// Verifies that loading a player repository from a missing file returns an empty result.
+        /// </summary>
+        /// <returns>A task that represents the asynchronous test operation.</returns>
+        [TestMethod]
+        public async Task Load_MissingFile_ReturnsEmpty()
+        {
+            // Arrange
+            string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
+            var repository = new JsonPlayerRepository(path, new PlayerFactory());
+            var result = await repository.LoadAsync();
+            // Act & Assert
+            Assert.IsEmpty(result);
+        }
     }
 }

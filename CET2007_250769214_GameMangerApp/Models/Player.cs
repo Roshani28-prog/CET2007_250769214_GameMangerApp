@@ -53,10 +53,10 @@ namespace CET2007_250769214_GameMangerApp.Models
             if (score < 0)
                 throw new ArgumentOutOfRangeException(nameof(score));
 
-            Id = Guid.NewGuid();
+            Id = id;
             Username = username.Trim();
-            HoursPlayed = 0;
-            HighScore = 0;
+            HoursPlayed = hours;
+            HighScore = score;
             CreatedAtUtc = createdAtUtc ?? DateTime.UtcNow;
 
         }

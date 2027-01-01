@@ -1,4 +1,4 @@
-﻿using CET2007_250769214_GameMangerApp.Factories;
+using CET2007_250769214_GameMangerApp.Factories;
 using CET2007_250769214_GameMangerApp.Interfaces;
 using CET2007_250769214_GameMangerApp.Models;
 using CET2007_250769214_GameMangerApp.Services;
@@ -283,14 +283,16 @@ internal class Program
             return;
         }
         Console.WriteLine(
-            "\nID | USERNAME | TYPE | HOURS | HIGH SCORE");
+            "\n\tID \t\t\t     |  USERNAME  | TYPE | HOURS | HIGH SCORE");
 
         foreach (Player p in records)
         {
             Console.WriteLine(
-                $"{p.Id} | {p.Username} | " +
+                $"{p.Id} | " +
+                $"{p.Username} | " +
                 $"{p.GetPlayerType()} | " +
-                $"{p.HoursPlayed:F1} | {p.HighScore}");
+                $"{p.HoursPlayed:F1} |" +
+                $"{p.HighScore}");
         }
     }
 
