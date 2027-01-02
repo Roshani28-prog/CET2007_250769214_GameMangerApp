@@ -14,7 +14,27 @@ Player information is saved in .json files, and application activities are captu
 - GitHub Actions
 - Trello Agile Management
 
-## 3. Main Features
+## 3. How to run
+
+### Requirements:
+
+- Visual Studio 2026
+
+- .NET 10 SDK
+
+### Steps to follow:
+
+1. Clone the GitHub repository.
+
+2. Open CET2007_250769214_GameMangerApp.slnx.
+
+3. Set CET2007_250769214_GameMangerApp as the startup project.
+
+4. Build the solution.
+
+5. Run the application.
+
+## 4. Main Features
 
 - Create Standard and Premium players.
 
@@ -36,7 +56,7 @@ Player information is saved in .json files, and application activities are captu
 
 - Take measures for invalid input and file errors.
 
-## 4. Object-Oriented Design 
+## 5. Object-Oriented Design 
 
 The application uses following concepts:
 
@@ -52,11 +72,11 @@ The application uses following concepts:
 
 - Generics with collections and repositories.
 
-## 5. Design Pattern
+## 6. Design Pattern
 
 PlayerFactory uses the Factory Method to implement that encapsulates (or centralizes) different kinds of player and provides objects via the common abstraction Player. This lessens reliance on specific player types and simplifies the creation of objects to maintain and test easier.
 
-## 6. Algorithms
+## 7. Algorithms
 
 ### Linear Search
 
@@ -80,13 +100,13 @@ It is for sorting players in descending order by high score with time complexity
 
 Implementations are based upon a manual quicksort based on partitioning.
 
-## 7. Data Persistence
+## 8. Data Persistence
 
 The information about players is stored using JSON serializations.
 
 If these data files are missing they are assumed to be an empty first run database. There is exception handling for malformed json and access errors in the file.
 
-## 8. Logging
+## 9. Logging
 
 The log of application activities is available in application-log.txt.
 
@@ -100,11 +120,11 @@ Log categories:
 
 All items are timestamped with the UTC time for when they were created.
 
-## 9. Testing
+## 10. Testing
 
 There is a unit test project for the application using xUnit.
 
-## 10. CI/CD
+## 11. CI/CD
 
 Any changes to the configured branches and pull request submitted will trigger the dependencies to be restored, the solution to be built and the unit tests to be run automatically by GitHub Actions.
 
