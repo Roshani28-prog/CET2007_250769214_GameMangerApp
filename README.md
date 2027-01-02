@@ -16,41 +16,41 @@ Player information is saved in .json files, and application activities are captu
 
 ## 3. Main Features
 
--> Create Standard and Premium players.
+- Create Standard and Premium players.
 
--> Update player usernames.
+- Update player usernames.
 
--> Record total additional hours in play.
+- Record total additional hours in play.
 
--> Refresh and keep up the player high scores.
+- Refresh and keep up the player high scores.
 
--> Search based on Player ID/Username.
+- Search based on Player ID/Username.
 
--> Sort players using manually{coded} Quick Sort.
+- Sort players using manually{coded} Quick Sort.
 
--> Generate most-active-player and highest-score reports.
+- Generate most-active-player and highest-score reports.
 
--> Conversion of JSON records to/from save/load.
+- Conversion of JSON records to/from save/load.
 
--> Record log application events as TXT message.
+- Record log application events as TXT message.
 
--> Take measures for invalid input and file errors.
+- Take measures for invalid input and file errors.
 
 ## 4. Object-Oriented Design 
 
 The application uses following concepts:
 
--> Encapsulation through of private setters and private methods.
+- Encapsulation through of private setters and private methods.
 
--> Inheritance through StandardPlayer and PremiumPlayer.
+- Inheritance through StandardPlayer and PremiumPlayer.
 
--> Abstraction with the Player abstract class.
+- Abstraction with the Player abstract class.
 
--> Polymorphism with overidden method.
+- Polymorphism with overidden method.
 
--> Interfaces to separate service contracts and implementations.
+- Interfaces to separate service contracts and implementations.
 
--> Generics with collections and repositories.
+- Generics with collections and repositories.
 
 ## 5. Design Pattern
 
