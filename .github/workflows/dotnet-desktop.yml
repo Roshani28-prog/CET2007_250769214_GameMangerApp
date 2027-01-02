@@ -1,0 +1,36 @@
+# Automatically builds and tests the solution after alteration in code.
+name: Game Library Manager CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+# Run on ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+# Downlaod the repository source code.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+# Install required .NET SDK
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+# Restore NuGet packages
+      - name: Restore dependencies
+        run: dotnet restore CET2007_250769214_GameMangerApp.slnx
+# Compile the solution
+      - name: Build application
+        run: dotnet build CET2007_250769214_GameMangerApp.slnx --configuration Release --no-restore
+# Execute unit tests
+      - name: Run unit tests
+        run: dotnet test CET2007_250769214_GameMangerApp.slnx --configuration Release --no-build
